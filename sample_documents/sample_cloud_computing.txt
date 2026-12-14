@@ -1,0 +1,77 @@
+Cloud Computing: Services, Architecture, and Security
+
+Cloud computing provides access to computing resources such as servers,
+storage, databases, networking, and software over the internet. Instead
+of purchasing and maintaining all infrastructure locally, an
+organization can obtain resources from a cloud provider and adjust usage
+as requirements change. This model can reduce the need for large upfront
+hardware purchases, although teams still need to plan costs, security,
+and performance.
+
+Cloud services are commonly described through three service models.
+Infrastructure as a Service provides virtual machines, storage, and
+networking while the customer manages operating systems and
+applications. Platform as a Service offers a managed environment for
+building and deploying applications, reducing the amount of
+infrastructure administration required. Software as a Service provides
+complete applications that users access through a browser or client. The
+level of customer control and responsibility differs across these
+models.
+
+Cloud deployments can be public, private, or hybrid. A public cloud uses
+infrastructure operated by a provider and shared across customers with
+logical separation. A private cloud is dedicated to one organization and
+may be hosted internally or by a service provider. A hybrid approach
+connects private infrastructure with public cloud services.
+Organizations choose a model based on factors such as compliance,
+control, workload needs, existing systems, and budget.
+
+Cloud platforms offer several benefits. Resources can be scaled up or
+down as demand changes. Teams can provision environments more quickly
+than when waiting for physical hardware. Managed databases, monitoring
+services, and deployment tools can reduce routine operational work.
+Cloud regions and availability zones can support resilient designs when
+applications are configured to use them correctly. These benefits are
+not automatic: architecture and operational practices determine how
+reliable a system becomes.
+
+A basic cloud application may include a web frontend, an application
+service, a database, object storage, and a network configuration. Users
+send requests through the internet to an application endpoint. The
+application processes requests and communicates with other services.
+Object storage can hold images, documents, and backups, while a database
+stores structured application records. Monitoring tools collect logs and
+metrics so teams can identify failures and performance problems.
+
+Security is a shared responsibility. The provider protects the
+underlying cloud infrastructure, while customers remain responsible for
+how they configure services, manage identities, protect data, and secure
+applications. Good practices include using strong authentication,
+granting users only the permissions they need, encrypting data in
+transit and at rest, keeping software updated, and reviewing access
+regularly. Secrets such as passwords and API keys should not be placed
+directly in source code.
+
+Cost management is another important part of cloud operations. Many
+services charge according to usage, storage, requests, or data transfer.
+Unused virtual machines and oversized resources can increase bills.
+Teams can set budgets and alerts, review usage reports, apply tags to
+resources, and remove resources that are no longer required. Estimating
+costs before deployment helps avoid surprises.
+
+Cloud systems also require backup and recovery planning. Backups should
+be protected from accidental deletion and tested to confirm that data
+can be restored. Applications that need high availability may use
+multiple availability zones, health checks, load balancing, and
+automated recovery. A disaster recovery plan should define acceptable
+recovery time and data loss limits, then test whether the architecture
+meets those goals.
+
+Cloud computing supports websites, mobile applications, analytics,
+collaboration tools, development environments, and machine learning
+workloads. Choosing a cloud service should begin with the workload’s
+requirements rather than with a product name. Teams should compare
+reliability, security, performance, portability, support, and total
+cost. With sound design and governance, cloud computing can provide
+flexible infrastructure while keeping responsibility for data and
+applications clear.

@@ -1,0 +1,7 @@
+Python is a popular programming language.
+
+It is widely used in Artificial Intelligence,
+Machine Learning, Data Science and Web Development.
+
+RAG stands for Retrieval-Augmented Generation.
+It combines information retrieval with language models.
