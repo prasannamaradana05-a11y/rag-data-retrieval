@@ -1,8 +1,7 @@
 """Create and manage the ChromaDB vector store for the RAG pipeline."""
 
-from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
-
+from langchain_huggingface import HuggingFaceEmbeddings
 
 # Vector database configuration
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
@@ -29,7 +28,7 @@ def create_vector_store(chunks, embeddings=None):
         metadata = getattr(chunk, "metadata", None)
 
         if not isinstance(metadata, dict):
-            raise ValueError(
+            raise TypeError(
                 f"Chunk {index} has invalid metadata."
             )
 

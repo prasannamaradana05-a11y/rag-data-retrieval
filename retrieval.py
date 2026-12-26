@@ -10,7 +10,6 @@ from typing import Any
 
 from langchain_core.documents import Document
 
-
 SUPPORTED_STRATEGIES = {
     "Similarity Search": "similarity",
     "MMR": "mmr",

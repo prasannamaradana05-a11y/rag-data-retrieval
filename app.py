@@ -1,25 +1,23 @@
 
-import os
 import hashlib
+import os
 import tempfile
 
 import streamlit as st
 from dotenv import load_dotenv
-
+from langchain_chroma import Chroma
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
 
-from ingestion import load_document
 from chunking import (
     fixed_size_chunking,
     recursive_chunking,
-    sentence_chunking,
     semantic_chunking,
+    sentence_chunking,
 )
+from ingestion import load_document
+from retrieval import SUPPORTED_STRATEGIES, retrieve_documents
 from vector_store import create_vector_store
-from retrieval import retrieve_documents, SUPPORTED_STRATEGIES
-
 
 # --------------------------------------------------
 # CONFIGURATION
@@ -207,7 +205,7 @@ if st.button("⚙️ Process Document", type="primary"):
 
             st.success("Document processed successfully!")
 
-        except Exception as error:
+        except Exception as error: # noqa: BLE001
 
             st.error(
                 f"Document processing failed: {error}"
@@ -313,7 +311,7 @@ if (
                 "Document successfully stored in ChromaDB!"
             )
 
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
 
             st.session_state.stored = False
 
@@ -579,7 +577,7 @@ Answer:
                             f"Page: {doc.metadata.get('page', 'N/A')}"
                         )
 
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
 
             st.error(
                 f"Search failed: {error}"

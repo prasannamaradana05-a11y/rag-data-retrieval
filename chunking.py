@@ -2,10 +2,9 @@
 import re
 
 from langchain_core.documents import Document
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_experimental.text_splitter import SemanticChunker
-
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 CHUNK_SIZE = 200
 CHUNK_OVERLAP = 30
@@ -18,7 +17,7 @@ def validate_documents(documents):
 
     for index, doc in enumerate(documents):
         if not isinstance(doc, Document):
-            raise ValueError(
+            raise TypeError(
                 f"Item {index + 1} must be a Document object."
             )
 
