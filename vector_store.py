@@ -10,7 +10,7 @@ COLLECTION_NAME = "rag_documents"
 PERSIST_DIRECTORY = "./chroma_db"
 
 
-def create_vector_store(chunks):
+def create_vector_store(chunks, embeddings=None):
     """
     Create a ChromaDB collection and store document chunks.
 
@@ -47,10 +47,11 @@ def create_vector_store(chunks):
             "All chunks must have the same valid source filename."
         )
 
-    # Initialize the embedding model.
-    embeddings = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
-    )
+    # Reuse the supplied embedding model or initialize one.
+    if embeddings is None:
+        embeddings = HuggingFaceEmbeddings(
+            model_name=EMBEDDING_MODEL
+        )
 
     # Create the collection if it does not already exist.
     vector_store = Chroma(

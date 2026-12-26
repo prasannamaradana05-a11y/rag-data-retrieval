@@ -298,7 +298,10 @@ if (
                 "Generating embeddings and storing in ChromaDB..."
             ):
 
-                create_vector_store(chunks)
+                create_vector_store(
+                 chunks,
+                 embeddings=get_embeddings()
+                )
 
             st.session_state.stored = True
 
