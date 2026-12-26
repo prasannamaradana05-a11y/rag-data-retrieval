@@ -1,10 +1,10 @@
-﻿#  RAG Data Ingestion Pipeline
+﻿# RAG Data Retrieval Pipeline
 
 A document-based **Retrieval-Augmented Generation (RAG)** application built using Python, Streamlit, LangChain, HuggingFace, ChromaDB, and Google Gemini AI.
 
 This application allows users to upload PDF, TXT, and DOCX documents, extract their content, experiment with different chunking and retrieval strategies, generate embeddings, store document chunks in a vector database, and ask questions using AI-generated answers grounded in the uploaded documents.
 
-##  Features
+## Features
 
 - **Multiple Document Formats:** Supports PDF, TXT, and DOCX files.
 - **Document Ingestion:** Extracts text and metadata from uploaded documents.
@@ -14,10 +14,10 @@ This application allows users to upload PDF, TXT, and DOCX documents, extract th
 - **Multiple Retrieval Strategies:** Supports Similarity Search, MMR, Score Threshold, Metadata Filter, and Hybrid Search.
 - **AI-Powered Question Answering:** Uses Google Gemini to generate answers from retrieved document context.
 - **Source Display:** Displays retrieved document chunks for transparency.
-- **Context-Based Answers:** Instructs the AI to answer using the retrieved context and indicate when sufficient information is unavailable.
+- **Context-Based Answers:** Instructs the AI to answer using retrieved context and indicate when sufficient information is unavailable.
 - **Automated Testing:** Includes tests for ingestion, chunking, retrieval, and vector storage.
 
-##  Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -39,29 +39,29 @@ This application allows users to upload PDF, TXT, and DOCX documents, extract th
 
 **Generative AI Model:** `gemini-3.5-flash-lite`
 
-##  Project Structure
+## Project Structure
 
 ```text
-rag-ingestion-pipeline/
-
- sample_documents/
-    sample.txt
-
- ingestion.py
- chunking.py
- vector_store.py
- retrieval.py
- app.py
-
- test_ingestion.py
- test_chunking.py
- test_vector_store.py
- test_retrieval.py
-
- INTEGRATION.md
- requirements.txt
- .gitignore
- README.md
+rag-data-retrieval/
+│
+├── sample_documents/
+│   └── sample.txt
+│
+├── ingestion.py
+├── chunking.py
+├── vector_store.py
+├── retrieval.py
+├── app.py
+│
+├── test_ingestion.py
+├── test_chunking.py
+├── test_vector_store.py
+├── test_retrieval.py
+│
+├── INTEGRATION.md
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
 ### Main File Descriptions
@@ -81,7 +81,7 @@ rag-ingestion-pipeline/
 | `requirements.txt` | Lists project dependencies. |
 | `.gitignore` | Excludes sensitive and generated files from Git. |
 
-##  Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
 
@@ -93,13 +93,13 @@ rag-ingestion-pipeline/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/prasannamaradana05-a11y/rag-ingestion-pipeline.git
+git clone https://github.com/prasannamaradana05-a11y/rag-data-retrieval.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd rag-ingestion-pipeline
+cd rag-data-retrieval
 ```
 
 ### Step 2: Create a Virtual Environment
@@ -154,7 +154,7 @@ Get your API key from [Google AI Studio](https://aistudio.google.com/).
 
 **Important:** Never upload your `.env` file or expose your API key publicly.
 
-##  Running the Application
+## Running the Application
 
 Run the following command from the project directory:
 
@@ -170,7 +170,7 @@ If it does not open automatically, visit:
 http://localhost:8501
 ```
 
-##  How to Use the Application
+## How to Use the Application
 
 ### 1. Upload a Document
 
@@ -198,7 +198,7 @@ http://localhost:8501
 - Pass the retrieved context to Google Gemini.
 - View the generated answer and retrieved sources.
 
-##  Chunking Strategies
+## Chunking Strategies
 
 The application supports four chunking techniques.
 
@@ -232,7 +232,7 @@ Groups sentences based on semantic similarity.
 - Identifies changes in semantic meaning.
 - Generates variable-sized chunks.
 
-##  Retrieval Strategies
+## Retrieval Strategies
 
 The application implements five retrieval strategies.
 
@@ -256,43 +256,43 @@ Filters retrieved documents using metadata such as source filename and page info
 
 Combines semantic similarity with keyword-based retrieval to improve relevant document retrieval.
 
-##  RAG Pipeline Workflow
+## RAG Pipeline Workflow
 
 ```text
           Document Upload
                  |
                  v
-         Document Ingestion
+          Document Ingestion
                  |
                  v
-          Text Extraction
+           Text Extraction
                  |
                  v
-          Chunking Strategy
+           Chunking Strategy
                  |
                  v
-        Embedding Generation
+         Embedding Generation
                  |
                  v
-             ChromaDB
+              ChromaDB
                  |
                  v
-          User Question
+           User Question
                  |
                  v
-        Retrieval Strategy
+         Retrieval Strategy
                  |
                  v
-       Relevant Document Chunks
+        Relevant Document Chunks
                  |
                  v
-          Gemini AI Model
+           Gemini AI Model
                  |
                  v
-          Generated Answer
+           Generated Answer
                  |
                  v
-       Display Answer and Sources
+        Display Answer and Sources
 ```
 
 ### Workflow Explanation
@@ -306,7 +306,7 @@ Combines semantic similarity with keyword-based retrieval to improve relevant do
 7. **Answer Generation:** Sends the retrieved context and question to Google Gemini.
 8. **Final Output:** Displays the generated answer and retrieved source chunks.
 
-##  Testing
+## Testing
 
 The project includes automated tests for its main components.
 
@@ -350,19 +350,19 @@ The complete automated test suite has been executed successfully.
 
 The tests cover document loading, chunking strategies, retrieval methods, input validation, and vector storage.
 
-##  Security and Configuration
+## Security and Configuration
 
 - Store API keys in the `.env` file.
 - Keep `.env` excluded from version control.
 - Do not commit virtual environments or generated database files.
 - Use `.gitignore` to prevent sensitive files from being uploaded.
 
-##  Author
+## Author
 
 **Developed as an internship project.**
 
-**Project:** RAG Data Ingestion Pipeline
+**Project:** RAG Data Retrieval Pipeline
 
 **Technologies:** Python, Streamlit, LangChain, HuggingFace, ChromaDB, and Google Gemini AI.
 
-**GitHub Repository:**https://github.com/prasannamaradana05-a11y/rag-ingestion-pipeline
+**GitHub Repository:** https://github.com/prasannamaradana05-a11y/rag-data-retrieval
